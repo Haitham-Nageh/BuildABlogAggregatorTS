@@ -21,3 +21,52 @@ Before running Gator, ensure you have the following installed:
    ```bash
    git clone [https://github.com/YOUR_USERNAME/gator.git](https://github.com/YOUR_USERNAME/gator.git)
    cd gator
+2. **Install dependencies:**
+   ```bash
+   npm install
+3. **Database Configuration:**
+   Create a .gatorconfig.json file in your home directory (or use the one created by the app) and ensure your PostgreSQL connection string is correct.
+4.**Migrations:**
+Push the schema to your database:
+     ```bash
+   npx drizzle-kit migrate
+## Usage
+
+### Register and Login
+```bash
+npm run start register <username>
+npm run start login <username>
+````
+## Managing Feeds
+  ```bash
+# Add a new feed
+npm run start addfeed "Hacker News" [https://news.ycombinator.com/rss](https://news.ycombinator.com/rss)
+````
+
+# List all feeds in the database
+npm run start feeds
+
+# Follow/Unfollow a feed
+```bash
+npm run start follow <url>
+npm run start unfollow <url>
+```
+##Aggregating & Browsing
+To start the background worker (keep this running in one terminal):
+```bash
+   npm run start agg 1m
+```
+To browse the latest posts (in another terminal):
+```bash
+npm run start browse 10
+```
+##Database Schema
+The project uses 4 main tables:
+
+users: Stores registered users.
+
+feeds: Stores RSS feed sources.
+
+feed_follows: Junction table for many-to-many user-feed relationships.
+
+posts: Stores the fetched content for browsing.
